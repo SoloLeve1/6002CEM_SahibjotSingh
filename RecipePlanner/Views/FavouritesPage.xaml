@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RecipePlanner.ViewModels"
+             xmlns:models="clr-namespace:RecipePlanner.Models"
+             x:Class="RecipePlanner.Views.FavouritesPage"
+             x:DataType="vm:FavouritesViewModel"
+             Title="Favourites"
+             BackgroundColor="{StaticResource Background}">
+
+    <RefreshView Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy}">
+        <CollectionView ItemsSource="{Binding Favourites}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnFavouriteSelected"
+                        Margin="12">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12" Padding="40">
+                    <Label Text="❤️" FontSize="48" HorizontalOptions="Center"/>
+                    <Label Text="No favourites yet." FontSize="16"
+                           TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center"/>
+                    <Label Text="Tap the heart on any recipe to save it here."
+                           FontSize="13" TextColor="{StaticResource TextSecondary}"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Favourite">
+                    <SwipeView Margin="0,0,0,10">
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Remove" BackgroundColor="#F44336"
+                                           Invoked="OnRemoveSwiped"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid ColumnDefinitions="56,*,Auto" ColumnSpacing="12">
+                                <Label Grid.Column="0" Text="❤️" FontSize="30"
+                                       HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                    <Label Text="{Binding RecipeTitle}" FontAttributes="Bold" FontSize="15"
+                                           LineBreakMode="TailTruncation"/>
+                                    <Label Text="{Binding RecipeCategory}" FontSize="12"
+                                           TextColor="{StaticResource TextSecondary}"/>
+                                    <Label Text="{Binding SavedAt, StringFormat='Saved {0:dd MMM yyyy}'}"
+                                           FontSize="11" TextColor="{StaticResource TextSecondary}"/>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="›" FontSize="24"
+                                       TextColor="{StaticResource TextSecondary}" VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+</ContentPage>

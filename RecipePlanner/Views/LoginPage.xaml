@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RecipePlanner.ViewModels"
+             x:Class="RecipePlanner.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             BackgroundColor="{StaticResource Background}"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <Grid RowDefinitions="*,Auto,*" Padding="30">
+
+            <!-- Logo area -->
+            <VerticalStackLayout Grid.Row="0"
+                                 VerticalOptions="End"
+                                 HorizontalOptions="Center"
+                                 Spacing="8"
+                                 Padding="0,40,0,30">
+                <Image Source="chef_hat.png"
+                       HeightRequest="90"
+                       WidthRequest="90"
+                       HorizontalOptions="Center"/>
+                <Label Text="Recipe Planner"
+                       Style="{StaticResource HeadlineStyle}"
+                       HorizontalOptions="Center"/>
+                <Label Text="Cook smarter, eat better."
+                       Style="{StaticResource SubtitleStyle}"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Form card -->
+            <Border Grid.Row="1"
+                    Style="{StaticResource CardStyle}">
+                <VerticalStackLayout Spacing="16">
+
+                    <Label Text="Welcome back 👋"
+                           Style="{StaticResource TitleStyle}"/>
+
+                    <!-- Error banner -->
+                    <Border BackgroundColor="#FFEBEE"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="12"
+                            IsVisible="{Binding HasError}">
+                        <Label Text="{Binding ErrorMessage}"
+                               TextColor="#C62828"
+                               FontSize="13"/>
+                    </Border>
+
+                    <!-- Email entry -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Email" Style="{StaticResource LabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry Text="{Binding Email}"
+                                   Placeholder="you@example.com"
+                                   Keyboard="Email"
+                                   ReturnType="Next"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Password entry -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Password" Style="{StaticResource LabelStyle}"/>
+                        <Border Style="{StaticResource EntryBorderStyle}">
+                            <Entry Text="{Binding Password}"
+                                   Placeholder="••••••••"
+                                   IsPassword="True"
+                                   ReturnType="Done"
+                                   ReturnCommand="{Binding LoginCommand}"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Login button -->
+                    <Button Text="Sign In"
+                            Command="{Binding LoginCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            IsEnabled="{Binding IsNotBusy}"/>
+
+                    <!-- Activity indicator -->
+                    <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                       IsVisible="{Binding IsBusy}"
+                                       Color="{StaticResource Primary}"
+                                       HorizontalOptions="Center"/>
+
+                    <!-- Register link -->
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                        <Label Text="Don't have an account?"
+                               VerticalOptions="Center"
+                               FontSize="13"/>
+                        <Button Text="Register"
+                                Command="{Binding GoToRegisterCommand}"
+                                Style="{StaticResource LinkButtonStyle}"/>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <BoxView Grid.Row="2"/>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>

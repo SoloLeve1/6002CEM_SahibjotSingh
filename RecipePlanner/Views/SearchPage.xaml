@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RecipePlanner.ViewModels"
+             xmlns:models="clr-namespace:RecipePlanner.Models"
+             x:Class="RecipePlanner.Views.SearchPage"
+             x:DataType="vm:SearchViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="{StaticResource Background}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Border Grid.Row="0" BackgroundColor="{StaticResource Primary}"
+                StrokeThickness="0" Padding="16,12">
+            <Border Style="{StaticResource SearchBarBorderStyle}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Entry Grid.Column="0"
+                           Text="{Binding QueryText}"
+                           Placeholder="Search by name..."
+                           PlaceholderColor="#90A4AE"
+                           ReturnType="Search"
+                           ReturnCommand="{Binding SearchCommand}"/>
+                    <Button Grid.Column="1" Text="🔍"
+                            Command="{Binding SearchCommand}"
+                            BackgroundColor="Transparent"
+                            FontSize="18" Padding="4,0"/>
+                </Grid>
+            </Border>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource Primary}"
+                               VerticalOptions="Center" HorizontalOptions="Center"/>
+
+            <VerticalStackLayout IsVisible="{Binding NoResults}"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center" Spacing="12">
+                <Label Text="🍽️" FontSize="48" HorizontalOptions="Center"/>
+                <Label Text="No recipes found." FontSize="16"
+                       TextColor="{StaticResource TextSecondary}"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Use VerticalStackLayout + BindableLayout for reliable taps on Android -->
+            <ScrollView>
+                <VerticalStackLayout Padding="12" Spacing="12"
+                                     BindableLayout.ItemsSource="{Binding Results}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:Recipe">
+                            <Border Style="{StaticResource CardStyle}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnRecipeTapped"/>
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="100,*" ColumnSpacing="12">
+                                    <Image Grid.Column="0"
+                                           Source="{Binding ImageUrl}"
+                                           Aspect="AspectFill"
+                                           HeightRequest="80"
+                                           WidthRequest="100"/>
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         VerticalOptions="Center"
+                                                         Spacing="4">
+                                        <Label Text="{Binding Title}"
+                                               FontAttributes="Bold"
+                                               FontSize="15"
+                                               LineBreakMode="TailTruncation"/>
+                                        <Label Text="{Binding Category}"
+                                               FontSize="12"
+                                               TextColor="{StaticResource TextSecondary}"/>
+                                        <Label Text="{Binding Description}"
+                                               FontSize="12"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="1"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </ScrollView>
+
+        </Grid>
+    </Grid>
+</ContentPage>

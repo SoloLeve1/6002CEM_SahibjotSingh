@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RecipePlanner.ViewModels"
+             xmlns:models="clr-namespace:RecipePlanner.Models"
+             x:Class="RecipePlanner.Views.MyRecipesPage"
+             x:DataType="vm:MyRecipesViewModel"
+             Title="My Recipes"
+             BackgroundColor="{StaticResource Background}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+ Add" Command="{Binding AddRecipeCommand}"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Search bar -->
+        <Border Grid.Row="0" Margin="12,8" Style="{StaticResource EntryBorderStyle}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Entry Grid.Column="0" Text="{Binding SearchQuery}"
+                       Placeholder="Search my recipes..."
+                       ReturnType="Search" ReturnCommand="{Binding LoadCommand}"/>
+                <Button Grid.Column="1" Text="🔍" Command="{Binding LoadCommand}"
+                        BackgroundColor="Transparent" FontSize="16" Padding="4,0"/>
+            </Grid>
+        </Border>
+
+        <RefreshView Grid.Row="1" Command="{Binding LoadCommand}" IsRefreshing="{Binding IsBusy}">
+            <!-- No RelativeSource - SwipeItem commands handled in code-behind -->
+            <CollectionView ItemsSource="{Binding Recipes}"
+                            SelectionMode="Single"
+                            SelectionChanged="OnRecipeSelected"
+                            Margin="12,0">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12" Padding="40">
+                        <Label Text="📖" FontSize="48" HorizontalOptions="Center"/>
+                        <Label Text="No recipes yet." FontSize="16"
+                               TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center"/>
+                        <Button Text="Add Your First Recipe" Command="{Binding AddRecipeCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Recipe">
+                        <SwipeView Margin="0,0,0,10">
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete" BackgroundColor="#F44336"
+                                               Invoked="OnDeleteSwiped"/>
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <SwipeView.LeftItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Edit" BackgroundColor="{StaticResource Primary}"
+                                               Invoked="OnEditSwiped"/>
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+                            <Border Style="{StaticResource CardStyle}">
+                                <Grid ColumnDefinitions="80,*,Auto" ColumnSpacing="12">
+                                    <Label Grid.Column="0" Text="🍽️" FontSize="36"
+                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                        <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="15"
+                                               LineBreakMode="TailTruncation"/>
+                                        <Label Text="{Binding Category}" FontSize="12"
+                                               TextColor="{StaticResource TextSecondary}"/>
+                                        <Label Text="{Binding Description}" FontSize="12"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               LineBreakMode="TailTruncation" MaxLines="1"/>
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2" Text="›" FontSize="24"
+                                           TextColor="{StaticResource TextSecondary}" VerticalOptions="Center"/>
+                                </Grid>
+                            </Border>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

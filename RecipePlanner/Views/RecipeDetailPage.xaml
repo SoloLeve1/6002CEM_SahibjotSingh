@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RecipePlanner.ViewModels"
+             x:Class="RecipePlanner.Views.RecipeDetailPage"
+             x:DataType="vm:RecipeDetailViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="{StaticResource Background}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="{Binding FavouriteIcon}"
+                     Command="{Binding ToggleFavouriteCommand}"/>
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- Hero image -->
+            <Grid HeightRequest="220">
+                <Image Source="{Binding Recipe.ImageUrl}"
+                       Aspect="AspectFill" HeightRequest="220"/>
+                <BoxView Color="#80000000"
+                         VerticalOptions="EndAndExpand" HeightRequest="70"/>
+                <Label Text="{Binding Title}"
+                       TextColor="White" FontSize="20" FontAttributes="Bold"
+                       Margin="16,0,16,12" VerticalOptions="End"
+                       LineBreakMode="WordWrap"/>
+            </Grid>
+
+            <!-- Loading bar -->
+            <Border IsVisible="{Binding IsLoadingDetail}"
+                    BackgroundColor="{StaticResource PrimaryLight}"
+                    StrokeThickness="0" Padding="14,10">
+                <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <ActivityIndicator IsRunning="{Binding IsLoadingDetail}"
+                                       Color="{StaticResource Primary}"
+                                       HeightRequest="22" WidthRequest="22"/>
+                    <Label Text="Loading recipe details..."
+                           FontSize="14" TextColor="{StaticResource Primary}"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Padding="16" Spacing="16">
+
+                <Label Text="{Binding Recipe.Category, StringFormat='Category: {0}'}"
+                       FontSize="14" TextColor="{StaticResource TextSecondary}"/>
+
+                <!-- INGREDIENTS using BindableLayout (NOT CollectionView) -->
+                <Border Style="{StaticResource CardStyle}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Ingredients"
+                               Style="{StaticResource SectionHeaderStyle}"/>
+                        <Label Text="Loading ingredients..."
+                               FontSize="13"
+                               TextColor="{StaticResource TextSecondary}"
+                               IsVisible="{Binding IsLoadingDetail}"/>
+                        <!-- BindableLayout is far more reliable than CollectionView for strings -->
+                        <VerticalStackLayout Spacing="6"
+                                             BindableLayout.ItemsSource="{Binding Ingredients}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Label Text="•"
+                                               TextColor="{StaticResource Primary}"
+                                               FontSize="16" FontAttributes="Bold"
+                                               VerticalOptions="Start"
+                                               Margin="0,2,0,0"/>
+                                        <Label Text="{Binding .}"
+                                               FontSize="14"
+                                               LineBreakMode="WordWrap"
+                                               HorizontalOptions="FillAndExpand"/>
+                                    </HorizontalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- INSTRUCTIONS -->
+                <Border Style="{StaticResource CardStyle}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Instructions"
+                               Style="{StaticResource SectionHeaderStyle}"/>
+                        <Label Text="Loading instructions..."
+                               FontSize="13"
+                               TextColor="{StaticResource TextSecondary}"
+                               IsVisible="{Binding IsLoadingDetail}"/>
+                        <Label Text="{Binding InstructionsText}"
+                               FontSize="14"
+                               LineBreakMode="WordWrap"
+                               LineHeight="1.5"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Buttons -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,4,0,20">
+                    <Button Grid.Column="0"
+                            Text="📅 Add to Plan"
+                            Command="{Binding AddToMealPlanCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}"/>
+                    <Button Grid.Column="1"
+                            Text="💾 Save Recipe"
+                            Command="{Binding SaveLocallyCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"/>
+                </Grid>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RecipePlanner.ViewModels"
+             x:Class="RecipePlanner.Views.AddEditRecipePage"
+             x:DataType="vm:AddEditRecipeViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="{StaticResource Background}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Error banner -->
+            <Border BackgroundColor="#FFEBEE" StrokeShape="RoundRectangle 8"
+                    Padding="12" IsVisible="{Binding HasError}">
+                <Label Text="{Binding ErrorMessage}" TextColor="#C62828" FontSize="13"/>
+            </Border>
+
+            <!-- Title -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Recipe Title *" Style="{StaticResource LabelStyle}"/>
+                <Border Style="{StaticResource EntryBorderStyle}">
+                    <Entry Text="{Binding RecipeTitle}" Placeholder="e.g. Spaghetti Bolognese"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Category -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Category" Style="{StaticResource LabelStyle}"/>
+                <Border Style="{StaticResource EntryBorderStyle}">
+                    <Entry Text="{Binding Category}" Placeholder="e.g. Pasta, Chicken, Dessert"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Description -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Short Description" Style="{StaticResource LabelStyle}"/>
+                <Border Style="{StaticResource EntryBorderStyle}">
+                    <Editor Text="{Binding Description}"
+                            Placeholder="Brief description of the dish..."
+                            HeightRequest="70"
+                            AutoSize="TextChanges"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Image URL -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Image URL (optional)" Style="{StaticResource LabelStyle}"/>
+                <Border Style="{StaticResource EntryBorderStyle}">
+                    <Entry Text="{Binding ImageUrl}"
+                           Placeholder="https://..."
+                           Keyboard="Url"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Times + Servings row -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                    <Label Text="Prep (min)" Style="{StaticResource LabelStyle}"/>
+                    <Border Style="{StaticResource EntryBorderStyle}">
+                        <Entry Text="{Binding PrepTime}" Keyboard="Numeric" Placeholder="0"/>
+                    </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="Cook (min)" Style="{StaticResource LabelStyle}"/>
+                    <Border Style="{StaticResource EntryBorderStyle}">
+                        <Entry Text="{Binding CookTime}" Keyboard="Numeric" Placeholder="0"/>
+                    </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="2" Spacing="4">
+                    <Label Text="Servings" Style="{StaticResource LabelStyle}"/>
+                    <Border Style="{StaticResource EntryBorderStyle}">
+                        <Entry Text="{Binding Servings}" Keyboard="Numeric" Placeholder="2"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Ingredients -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Ingredients (one per line)" Style="{StaticResource LabelStyle}"/>
+                <Border Style="{StaticResource EntryBorderStyle}">
+                    <Editor Text="{Binding Ingredients}"
+                            Placeholder="200g pasta&#x0a;2 cloves garlic&#x0a;400ml tomato sauce"
+                            HeightRequest="120"
+                            AutoSize="Disabled"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Instructions -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Instructions" Style="{StaticResource LabelStyle}"/>
+                <Border Style="{StaticResource EntryBorderStyle}">
+                    <Editor Text="{Binding Instructions}"
+                            Placeholder="Step-by-step cooking instructions..."
+                            HeightRequest="160"
+                            AutoSize="Disabled"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Action buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,8,0,30">
+                <Button Grid.Column="0"
+                        Text="Cancel"
+                        Command="{Binding CancelCommand}"
+                        Style="{StaticResource SecondaryButtonStyle}"/>
+                <Button Grid.Column="1"
+                        Text="Save Recipe"
+                        Command="{Binding SaveCommand}"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        IsEnabled="{Binding IsNotBusy}"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

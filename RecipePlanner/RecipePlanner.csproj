@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net9.0-android;net9.0-windows10.0.19041.0</TargetFrameworks>
+    <WindowsPackageType>None</WindowsPackageType>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>RecipePlanner</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <UseInterpreter>false</UseInterpreter>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidUseLatestPlatformSdk>true</AndroidUseLatestPlatformSdk>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS0618;XA0101;XA4218</NoWarn>
+
+    <ApplicationTitle>Recipe Planner</ApplicationTitle>
+    <ApplicationId>com.student.recipeplanner</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <MauiIcon Include="Resources\AppIcon\appicon.svg"
+              ForegroundFile="Resources\AppIcon\appiconfg.svg"
+              Color="#3E8B5B" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg"
+                      Color="#3E8B5B"
+                      BaseSize="128,128" />
+    <MauiImage Include="Resources\Images\placeholder.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls"               Version="$(MauiVersion)" />
+    <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="$(MauiVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug"    Version="8.0.0" />
+    <PackageReference Include="sqlite-net-pcl"                        Version="1.9.172" />
+    <PackageReference Include="SQLitePCLRaw.bundle_green"             Version="2.1.8" />
+    <PackageReference Include="CommunityToolkit.Mvvm"                 Version="8.3.2" />
+    <PackageReference Include="Newtonsoft.Json"                       Version="13.0.3" />
+  </ItemGroup>
+
+</Project>

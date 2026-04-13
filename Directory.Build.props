@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <AndroidUseLatestPlatformSdk>true</AndroidUseLatestPlatformSdk>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidEnableMultiDex>true</AndroidEnableMultiDex>
+    <!-- Force fresh build every time - eliminates stale version error -->
+    <UseInterpreter>false</UseInterpreter>
+    <AndroidLinkMode>None</AndroidLinkMode>
+  </PropertyGroup>
+</Project>
