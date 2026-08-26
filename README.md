@@ -1,4 +1,4 @@
-# 🍽️ Recipe Planner – 6002CEM Mobile App Development
+# 🍽️ Recipe Planner – Mobile App Development
 
 A cross-platform mobile app built with **.NET MAUI** and **C#**.
 
